@@ -7,9 +7,11 @@ interface BeforeAfterSliderProps {
   bottomSrc: string;
   topId: string;
   bottomId: string;
+  topSizeText?: string;
+  bottomSizeText?: string;
 }
 
-export function BeforeAfterSlider({ topSrc, bottomSrc, topId, bottomId }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({ topSrc, bottomSrc, topId, bottomId, topSizeText, bottomSizeText }: BeforeAfterSliderProps) {
   const [sliderPos, setSliderPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -66,11 +68,13 @@ export function BeforeAfterSlider({ topSrc, bottomSrc, topId, bottomId }: Before
       </div>
 
       {/* Labels */}
-      <div className="absolute top-4 left-4 px-2.5 py-1 bg-black/60 text-white backdrop-blur-md rounded-md text-sm font-medium border border-white/10 pointer-events-none">
-        {topId}
+      <div className="absolute top-4 left-4 px-2.5 py-1 bg-black/60 text-white backdrop-blur-md rounded-md text-sm font-medium border border-white/10 pointer-events-none flex items-center justify-between pointer-events-none">
+        <span>{topId}</span>
+        {topSizeText && <span className="ml-2 opacity-60 font-mono">{topSizeText}</span>}
       </div>
-      <div className="absolute top-4 right-4 px-2.5 py-1 bg-black/60 text-white backdrop-blur-md rounded-md text-sm font-medium border border-white/10 pointer-events-none">
-        {bottomId}
+      <div className="absolute top-4 right-4 px-2.5 py-1 bg-black/60 text-white backdrop-blur-md rounded-md text-sm font-medium border border-white/10 pointer-events-none flex items-center justify-between pointer-events-none">
+        <span>{bottomId}</span>
+        {bottomSizeText && <span className="ml-2 opacity-60 font-mono">{bottomSizeText}</span>}
       </div>
     </div>
   );

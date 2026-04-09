@@ -4,7 +4,7 @@ import { Columns2, SlidersHorizontal, Trash2, Maximize, ImagePlus } from "lucide
 import { ImageGrid } from "./components/ImageGrid";
 import { BeforeAfterSlider } from "./components/BeforeAfterSlider";
 import { SyncProvider, useSyncContext } from "./components/SyncContext";
-import { cn } from "./lib/utils";
+import { cn, formatBytes } from "./lib/utils";
 
 interface ImageItem {
   id: string;
@@ -185,11 +185,16 @@ function MainView() {
               <BeforeAfterSlider
                 topId={images[1].id}
                 topSrc={images[1].url}
+                topSizeText={formatBytes(images[1].file.size)}
                 bottomId={images[0].id}
                 bottomSrc={images[0].url}
+                bottomSizeText={formatBytes(images[0].file.size)}
               />
             ) : (
-              <ImageGrid images={images} onRemove={removeImage} />
+              <ImageGrid 
+                images={images.map(img => ({ ...img, sizeText: formatBytes(img.file.size) }))} 
+                onRemove={removeImage} 
+              />
             )}
           </div>
         )}
