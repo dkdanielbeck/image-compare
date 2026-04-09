@@ -40,6 +40,7 @@ export function BeforeAfterSlider({ topSrc, bottomSrc, topId, bottomId }: Before
         <SyncedViewer id={bottomId} src={bottomSrc} />
       </div>
 
+
       {/* Top Viewer (Compare Image - Usually Compressed). Clipped. */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -63,7 +64,7 @@ export function BeforeAfterSlider({ topSrc, bottomSrc, topId, bottomId }: Before
           <GripVertical size={18} />
         </div>
       </div>
-      
+
       {/* Labels */}
       <div className="absolute top-4 left-4 px-2.5 py-1 bg-black/60 text-white backdrop-blur-md rounded-md text-sm font-medium border border-white/10 pointer-events-none">
         {topId}
